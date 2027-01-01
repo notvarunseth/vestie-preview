@@ -239,6 +239,16 @@ self.addEventListener("fetch", (event) => {
   // Never intercept cross-origin requests (e.g. Google Gemini APIs or BYOK Bell Worker).
   if (url.origin !== self.location.origin) return;
 
+  // Never intercept numeric PR preview subfolders (e.g. /vestie-preview/17/) from the root SW,
+  // so PR previews always load fresh from network without overwriting the root PWA cache.
+  try {
+    const scopePath = new URL(self.registration.scope).pathname;
+    const relativePath = url.pathname.startsWith(scopePath) ? url.pathname.slice(scopePath.length) : "";
+    if (/^\d+(?:\/|$)/.test(relativePath)) return;
+  } catch {
+    // Continue normal handling if scope URL cannot be parsed.
+  }
+
   // Serve local IndexedDB profile photos for notification avatars without uploading to any server.
   const avatarMatch = url.pathname.match(/\/bell-avatar\/([^/]+)$/);
   if (avatarMatch) {
