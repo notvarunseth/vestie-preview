@@ -26,17 +26,45 @@ function openLocalDbReadOnly() {
       resolve(null);
       return;
     }
+    let settled = false;
+    const finish = (database) => {
+      if (settled) return false;
+      settled = true;
+      resolve(database);
+      return true;
+    };
     try {
       const request = indexedDB.open(LOCAL_DB_NAME);
-      request.onerror = () => resolve(null);
+      request.onerror = () => {
+        finish(null);
+      };
+      request.onblocked = () => {
+        finish(null);
+      };
       request.onupgradeneeded = () => {
         // Never initialize or mutate schema from the Service Worker.
         if (request.transaction) request.transaction.abort();
-        resolve(null);
+        finish(null);
       };
-      request.onsuccess = () => resolve(request.result);
+      request.onsuccess = () => {
+        const database = request.result;
+        database.onversionchange = () => {
+          try {
+            database.close();
+          } catch {
+            // Ignore close errors during version upgrade.
+          }
+        };
+        if (!finish(database)) {
+          try {
+            database.close();
+          } catch {
+            // Ignore close errors when closing a late blocked open.
+          }
+        }
+      };
     } catch {
-      resolve(null);
+      finish(null);
     }
   });
 }
