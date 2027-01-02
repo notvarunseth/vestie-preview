@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="vestie-grad" cx="120" cy="430" r="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b2fc9"/>
+      <stop offset="52%" stop-color="#c433b3"/>
+      <stop offset="100%" stop-color="#f44792"/>
+    </radialGradient>
+    <mask id="heart-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <!-- Heart silhouette -->
+      <path
+        d="
+          M 256 442
+          C 246 442, 74 334, 58 206
+          C 46 108, 122 58, 192 72
+          C 225 78, 246 100, 256 124
+          C 266 100, 287 78, 320 72
+          C 390 58, 466 108, 454 206
+          C 438 334, 266 442, 256 442 Z
+        "
+        fill="#FFFFFF"
+      />
+      <!-- Cutout: main clasp seam from cleft around thumb to lower-right edge -->
+      <path
+        d="
+          M 256 112
+          Q 256 124, 244 137
+          L 194 190
+          C 170 214, 162 246, 176 270
+          C 190 296, 226 300, 250 276
+          L 264 262
+          Q 278 248, 292 262
+          L 420 390
+        "
+        fill="none"
+        stroke="#000000"
+        stroke-width="15"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <!-- Cutout: clasped fingers wrapping along lower-left edge -->
+      <path
+        d="
+          M 72 330
+          L 106 296
+          C 126 276, 156 276, 176 296
+          L 220 340
+          C 240 360, 240 390, 220 410
+          L 182 448
+        "
+        fill="none"
+        stroke="#000000"
+        stroke-width="15"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </mask>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" fill="url(#vestie-grad)" mask="url(#heart-mask)"/>
+</svg>
